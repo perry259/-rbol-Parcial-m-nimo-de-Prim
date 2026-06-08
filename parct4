@@ -1,0 +1,54 @@
+grafo = {
+    'A': {'B': 4, 'C': 2},
+    'B': {'A': 4, 'C': 1, 'D': 5},
+    'C': {'A': 2, 'B': 1, 'D': 8, 'E': 10},
+    'D': {'B': 5, 'C': 8, 'E': 2, 'F': 6},
+    'E': {'C': 10, 'D': 2, 'F': 3},
+    'F': {'D': 6, 'E': 3}
+}
+
+inicio = 'A'
+
+visitados = {inicio}
+aristas_mst = []
+costo_total = 0
+
+print("=== ALGORITMO DE PRIM ===")
+print(f"Nodo inicial: {inicio}")
+
+while len(visitados) < len(grafo):
+
+    menor_peso = float('inf')
+    mejor_arista = None
+
+    for nodo in visitados:
+
+        for vecino, peso in grafo[nodo].items():
+
+            if vecino not in visitados:
+
+                if peso < menor_peso:
+                    menor_peso = peso
+                    mejor_arista = (nodo, vecino, peso)
+
+    origen, destino, peso = mejor_arista
+
+    visitados.add(destino)
+
+    aristas_mst.append(mejor_arista)
+
+    costo_total += peso
+
+    print("\nArista seleccionada:")
+    print(f"{origen} -> {destino}")
+    print(f"Peso: {peso}")
+
+    print("Nodos visitados:")
+    print(visitados)
+
+print("\n=== ARBOL PARCIAL MINIMO ===")
+
+for origen, destino, peso in aristas_mst:
+    print(f"{origen} -- {destino} = {peso}")
+
+print(f"\nCosto total: {costo_total}")
